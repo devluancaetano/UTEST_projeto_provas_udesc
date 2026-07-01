@@ -1,0 +1,13 @@
+# Segredos / configuracao local
+.env
+
+# Build do Maven
+backend/target/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+
+# Sistema
+.DS_Store

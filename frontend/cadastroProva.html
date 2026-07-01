@@ -165,6 +165,12 @@
             document.getElementById('listaQuestoes').appendChild(card);
         }
     </script>
+    <script src="auth.js"></script>
+    <script>
+        // Proteção de rota: redireciona para o login se não houver sessão válida de PROFESSOR
+        exigirSessao('PROFESSOR', 'loginProfessor.html');
+    </script>
+
 
 </body>
 </html>

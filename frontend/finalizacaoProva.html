@@ -20,6 +20,12 @@
             <p>Aguarde a divulgação das notas e o envio da prova em pdf em seu email</p>
         </div>
     </main>
+    <script src="auth.js"></script>
+    <script>
+        // Proteção de rota: redireciona para o login se não houver sessão válida de ALUNO
+        exigirSessao('ALUNO', 'loginAluno.html');
+    </script>
+
 
 </body>
 </html>

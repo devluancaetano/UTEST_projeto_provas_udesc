@@ -124,6 +124,28 @@
 
         </main>
     </div>
+    <script src="auth.js"></script>
+    <script>
+        // Proteção de rota: redireciona para o login se não houver sessão válida de PROFESSOR
+        const sessao = exigirSessao('PROFESSOR', 'loginProfessor.html');
+
+        // Preenche nome e iniciais com os dados do professor logado
+        if (sessao) {
+            const nome = sessao.nome || sessao.email;
+
+            // Iniciais: pega a primeira letra de cada palavra do nome (máx. 2)
+            const iniciais = nome
+                .split(' ')
+                .filter(Boolean)
+                .slice(0, 2)
+                .map(p => p[0].toUpperCase())
+                .join('');
+
+            document.querySelector('.profile-name').textContent = 'Prof. ' + nome;
+            document.querySelector('.profile-avatar').textContent = iniciais;
+        }
+    </script>
+
 
 </body>
 </html>

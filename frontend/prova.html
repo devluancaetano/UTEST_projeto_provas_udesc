@@ -84,6 +84,28 @@
             </div>
         </section>
     </main>
+    <script src="auth.js"></script>
+    <script>
+        // Proteção de rota: redireciona para o login se não houver sessão válida de ALUNO
+        const sessao = exigirSessao('ALUNO', 'loginAluno.html');
+
+        // Preenche nome e iniciais com os dados do aluno logado
+        if (sessao) {
+            const nome = sessao.nome || sessao.email;
+
+            // Iniciais: pega a primeira letra de cada palavra do nome (máx. 2)
+            const iniciais = nome
+                .split(' ')
+                .filter(Boolean)
+                .slice(0, 2)
+                .map(p => p[0].toUpperCase())
+                .join('');
+
+            document.getElementById('nomeAluno').textContent = nome;
+            document.getElementById('iniciaisAluno').textContent = iniciais;
+        }
+    </script>
+
     
 </body>
 </html>

@@ -25,13 +25,21 @@
                     
 
                     <label for="senha">Senha</label>
-                    <input type="password">
+                    <input type="password" id="senha" name="senha" required>
                 </div>
+
+                <p id="mensagemErro" class="mensagem-erro" style="display:none;"></p>
 
                 <button type="submit" class="btn-submit">Entrar</button>
             </form>
+
+            <p class="link-secundario">
+                Ainda não tem conta? <a href="cadastroProfessor.html">Cadastre-se</a>
+            </p>
         </div>
     </main>
 
+    <script src="auth.js"></script>
+    <script src="loginProfessor.js"></script>
 </body>
 </html>
